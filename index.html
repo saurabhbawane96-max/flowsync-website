@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowSync — Work Smarter</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080d0b;
+  --panel:#101a15;
+  --green:#a3ff65;
+  --muted:#a0aaa3;
+  --white:#f5f8f5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* NAVBAR */
+nav{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
+  position:relative;
+  z-index:20;
+}
+.logo{
+  font-family:'Space Grotesk';
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1.5px;
+}
+.logo span{color:var(--green)}
+.navlinks{display:flex;gap:34px;align-items:center}
+.navlinks a{font-size:14px;color:#c0c9c2;transition:.3s}
+.navlinks a:hover{color:var(--green)}
+.navbtn,.primary{
+  background:var(--green);
+  color:#10180e;
+  padding:14px 23px;
+  border-radius:9px;
+  font-weight:800;
+  font-size:14px;
+  display:inline-block;
+  transition:.3s;
+  border:0;
+}
+.navbtn:hover,.primary:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #a3ff6545;
+}
+.menu{
+  display:none;background:none;border:0;color:white;
+  font-size:28px;
+}
+
+/* HERO */
+.hero{
+  min-height:700px;
+  padding:100px 0 90px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:650px;height:650px;
+  background:#70ff4b13;
+  filter:blur(100px);
+  border-radius:50%;
+  top:0;right:-200px;
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:55px;
+  align-items:center;
+  position:relative;
+}
+.eyebrow{
+  color:var(--green);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:800;
+  display:flex;align-items:center;gap:10px;
+}
+.dot{
+  height:8px;width:8px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 15px var(--green);
+}
+h1{
+  font-family:'Space Grotesk';
+  font-size:clamp(48px,6.2vw,76px);
+  line-height:1.04;
+  letter-spacing:-4px;
+  margin:25px 0;
+}
+h1 span{
+  color:var(--green);
+  text-shadow:0 0 35px #a3ff6530;
+}
+.hero-copy{
+  font-size:17px;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:480px;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:25px;
+  margin-top:35px;flex-wrap:wrap;
+}
+.secondary{
+  font-size:14px;font-weight:700;
+  border-bottom:1px solid #a3ff6570;padding-bottom:5px;
+}
+.secondary span{color:var(--green);margin-left:7px}
+.trust{
+  display:flex;align-items:center;gap:12px;
+  margin-top:45px;color:#a0aaa3;font-size:12px;
+}
+.avatars{display:flex}
+.avatars i{
+  width:27px;height:27px;border-radius:50%;
+  border:2px solid var(--bg);margin-left:-7px;
+  background:linear-gradient(135deg,#a3ff65,#356f42);
+}
+.avatars i:first-child{margin:0}
+
+/* DASHBOARD VISUAL */
+.visual{
+  position:relative;
+  perspective:1000px;
+}
+.dashboard{
+  background:linear-gradient(145deg,#17251d,#0b110e);
+  border:1px solid #a3ff6535;
+  border-radius:20px;
+  padding:17px;
+  box-shadow:0 30px 100px #000a,0 0 70px #a3ff6510;
+  transform:rotateY(-5deg) rotateX(2deg);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotateY(-5deg) rotateX(2deg)}
+  50%{transform:translateY(-14px) rotateY(-2deg) rotateX(1deg)}
+}
+.dash-top{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:8px 4px 20px;
+  border-bottom:1px solid #ffffff12;
+}
+.dash-logo{font-weight:800;font-size:15px}
+.dash-logo span{color:var(--green)}
+.dash-dots{color:#78857b;letter-spacing:4px}
+.dash-body{display:grid;grid-template-columns:105px 1fr;gap:15px;padding-top:18px}
+.sidebar{border-right:1px solid #ffffff12;padding-right:12px}
+.side-item{
+  padding:10px 8px;font-size:10px;color:#87948a;
+  border-radius:7px;margin-bottom:7px;
+}
+.side-item.active{background:#a3ff6519;color:var(--green)}
+.dash-content{min-width:0}
+.dash-heading{font-size:17px;font-weight:700;margin-bottom:5px}
+.dash-sub{font-size:10px;color:#849087}
+.metrics{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-top:17px;
+}
+.metric{
+  padding:14px 12px;background:#ffffff08;
+  border:1px solid #ffffff10;border-radius:10px;
+}
+.metric small{font-size:9px;color:#8c998f}
+.metric strong{display:block;font-size:22px;margin:8px 0}
+.metric em{font-size:9px;color:var(--green);font-style:normal}
+.chart{
+  margin-top:13px;padding:14px;
+  border:1px solid #ffffff12;border-radius:10px;
+  background:#ffffff05;
+}
+.chart-title{font-size:11px;font-weight:700}
+.chart svg{width:100%;height:115px;margin-top:10px;overflow:visible}
+.task{
+  display:flex;justify-content:space-between;
+  gap:8px;padding:10px 0;border-bottom:1px solid #ffffff10;
+  font-size:10px;color:#cbd2cc;
+}
+.status{color:var(--green);font-size:9px}
+.float-card{
+  position:absolute;
+  background:#17251d;
+  border:1px solid #a3ff6545;
+  border-radius:12px;
+  padding:14px 17px;
+  box-shadow:0 15px 45px #0008;
+  animation:floatCard 5s ease-in-out infinite;
+}
+.float-card.one{right:-25px;top:15%}
+.float-card.two{left:-35px;bottom:10%;animation-delay:1.5s}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.float-card small{color:#aab5ac;font-size:10px}
+.float-card strong{display:block;font-size:20px;margin-top:5px}
+.float-card strong span{color:var(--green)}
+
+/* TRUST STRIP */
+.trusted{
+  padding:40px 0 65px;
+  text-align:center;
+  border-top:1px solid #ffffff10;
+}
+.trusted p{
+  color:#89958c;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.brand-row{
+  display:flex;justify-content:space-around;
+  align-items:center;gap:25px;flex-wrap:wrap;
+  margin-top:30px;
+}
+.brand-row span{
+  color:#87938a;font-family:'Space Grotesk';
+  font-size:21px;font-weight:700;opacity:.7;
+}
+
+/* SECTIONS */
+section.content-section{padding:105px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 55px}
+.section-head h2{
+  font-family:'Space Grotesk';
+  font-size:clamp(35px,5vw,52px);
+  letter-spacing:-2px;margin:18px 0;
+}
+.section-head h2 span{color:var(--green)}
+.section-head p{color:var(--muted);font-size:16px;line-height:1.8}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.feature{
+  padding:30px;background:linear-gradient(145deg,#142019,#0d130f);
+  border:1px solid #ffffff12;border-radius:16px;
+  transition:.35s;min-height:235px;
+}
+.feature:hover{
+  transform:translateY(-9px);
+  border-color:#a3ff6570;
+  box-shadow:0 20px 55px #a3ff650d;
+}
+.feature-icon{
+  width:48px;height:48px;border-radius:13px;
+  display:grid;place-items:center;
+  background:#a3ff6519;color:var(--green);
+  font-size:23px;margin-bottom:25px;
+}
+.feature h3{font-size:19px;margin-bottom:12px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.8}
+
+/* BIG BANNER */
+.banner{
+  margin:20px auto 90px;
+  border:1px solid #a3ff6530;
+  border-radius:24px;
+  padding:65px 7%;
+  background:
+    radial-gradient(ellipse at 80% 20%,#a3ff6525,transparent 45%),
+    linear-gradient(120deg,#17251b,#0d1510);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:30px;overflow:hidden;
+}
+.banner h2{
+  font-family:'Space Grotesk';
+  font-size:clamp(32px,4vw,48px);
+  letter-spacing:-2px;max-width:550px;
+}
+.banner p{color:var(--muted);margin-top:15px;line-height:1.7}
+.banner-art{
+  font-size:100px;color:var(--green);
+  filter:drop-shadow(0 0 30px #a3ff6570);
+  animation:spin 15s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PROCESS */
+.steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
+}
+.step{border-top:1px solid #ffffff25;padding-top:25px}
+.step-num{font-size:13px;color:var(--green);letter-spacing:2px}
+.step h3{font-size:21px;margin:18px 0 12px}
+.step p{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* PRICING */
+.pricing{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.price-card{
+  background:#111a14;border:1px solid #ffffff16;
+  border-radius:17px;padding:30px;
+}
+.price-card.popular{
+  border-color:var(--green);
+  background:linear-gradient(150deg,#1c2b1e,#101710);
+  box-shadow:0 0 45px #a3ff6510;
+}
+.price-card h3{font-size:20px}
+.price-card .desc{color:var(--muted);font-size:13px;margin:12px 0 25px}
+.price{font-family:'Space Grotesk';font-size:38px;font-weight:700}
+.price small{font-family:'DM Sans';font-size:13px;color:var(--muted)}
+.price-card ul{list-style:none;margin:25px 0}
+.price-card li{font-size:13px;color:#c3cdc5;padding:9px 0}
+.price-card li:before{content:"✓";color:var(--green);margin-right:10px}
+.price-card .primary{width:100%;text-align:center}
+
+/* TESTIMONIAL */
+.quote{
+  max-width:800px;margin:auto;text-align:center;
+  padding:45px 30px;border:1px solid #ffffff15;
+  border-radius:20px;background:#111a14;
+}
+.quote .stars{color:var(--green);letter-spacing:5px}
+.quote h3{
+  font-family:'Space Grotesk';
+  font-size:clamp(22px,3vw,32px);
+  line-height:1.5;margin:25px 0;
+}
+.quote p{color:var(--muted);font-size:13px}
+
+/* CTA + FOOTER */
+.cta{
+  text-align:center;padding:95px 20px;
+  background:radial-gradient(ellipse at center,#a3ff6518,transparent 65%);
+}
+.cta h2{
+  font-family:'Space Grotesk';
+  font-size:clamp(38px,5vw,60px);
+  letter-spacing:-3px;margin:20px auto;
+}
+.cta p{color:var(--muted);margin-bottom:30px}
+footer{
+  border-top:1px solid #ffffff15;
+  padding:35px 0;color:#859087;font-size:12px;
+}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;gap:20px}
+
+/* SCROLL ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 #a3ff6540}
+  50%{box-shadow:0 0 0 9px #a3ff6500}
+}
+
+/* MOBILE */
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr;gap:65px}
+  .hero{padding:75px 0}
+  .visual{max-width:620px;margin:auto;width:100%}
+  .features,.pricing{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .banner{padding:45px 7%}
+}
+@media(max-width:600px){
+  nav{height:70px}
+  .menu{display:block}
+  .navlinks{
+    display:none;position:absolute;top:70px;left:0;width:100%;
+    background:#101a14;padding:25px;
+    flex-direction:column;align-items:flex-start;
+    border:1px solid #ffffff15;
+  }
+  .navlinks.open{display:flex}
+  .navbtn{display:none}
+  h1{font-size:49px;letter-spacing:-2.8px}
+  .hero{padding:65px 0}
+  .hero-copy{font-size:15px}
+  .dashboard{padding:10px;border-radius:13px}
+  .dash-body{grid-template-columns:75px 1fr;gap:9px}
+  .side-item{font-size:8px;padding:9px 4px}
+  .metric{padding:10px 8px}
+  .metric strong{font-size:18px}
+  .float-card{padding:10px}
+  .float-card.one{right:-5px}
+  .float-card.two{left:-5px}
+  .features,.pricing{grid-template-columns:1fr}
+  section.content-section{padding:75px 0}
+  .banner{margin:10px auto 65px;flex-direction:column;align-items:flex-start}
+  .banner-art{font-size:65px;align-self:flex-end}
+  .trusted{padding:35px 0 50px}
+  .brand-row span{font-size:16px}
+  .footer-row{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<nav>
+  <a class="logo" href="#">Flow<span>Sync.</span></a>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#features">Features</a>
+    <a href="#workflow">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <a href="#pricing" class="navbtn">Get Started ↗</a>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+<div class="container hero-grid">
+
+  <div class="reveal">
+    <div class="eyebrow"><i class="dot pulse"></i> THE FUTURE OF WORK</div>
+
+    <h1>Work Smarter.<br>
+    Grow <span>Faster.</span></h1>
+
+    <p class="hero-copy">
+      Bring your team, tasks and workflows together.
+      FlowSync helps ambitious businesses do more with less effort.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#pricing" class="primary">Start Your Journey ↗</a>
+      <a href="#features" class="secondary">Explore Platform <span>→</span></a>
+    </div>
+
+    <div class="trust">
+      <div class="avatars"><i></i><i></i><i></i></div>
+      <span>Built for modern teams and growing businesses</span>
+    </div>
+  </div>
+
+  <div class="visual reveal">
+    <div class="dashboard">
+      <div class="dash-top">
+        <div class="dash-logo">Flow<span>Sync</span></div>
+        <div class="dash-dots">● ● ●</div>
+      </div>
+
+      <div class="dash-body">
+        <aside class="sidebar">
+          <div class="side-item active">▦ Overview</div>
+          <div class="side-item">◈ Projects</div>
+          <div class="side-item">◷ Timeline</div>
+          <div class="side-item">♧ Team</div>
+          <div class="side-item">⚙ Settings</div>
+        </aside>
+
+        <div class="dash-content">
+          <div class="dash-heading">Good morning, Alex 👋</div>
+          <div class="dash-sub">Here's what's happening today.</div>
+
+          <div class="metrics">
+            <div class="metric">
+              <small>Active Projects</small>
+              <strong>24</strong>
+              <em>↗ 12% growth</em>
+            </div>
+            <div class="metric">
+              <small>Tasks Completed</small>
+              <strong>186</strong>
+              <em>↗ 18% growth</em>
+            </div>
+          </div>
+
+          <div class="chart">
+            <div class="chart-title">Performance overview</div>
+            <svg viewBox="0 0 300 115" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a3ff65" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#a3ff65" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 90 C35 80 40 60 75 70 S120 45 150 55 S200 20 225 37 S265 10 300 12 L300 115 L0 115Z" fill="url(#area)"/>
+              <path d="M0 90 C35 80 40 60 75 70 S120 45 150 55 S200 20 225 37 S265 10 300 12" fill="none" stroke="#a3ff65" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="task"><span>Website redesign</span><span class="status">Completed ✓</span></div>
+          <div class="task"><span>Marketing campaign</span><span class="status">In progress</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="float-card one">
+      <small>Team productivity</small>
+      <strong>+32% <span>↗</span></strong>
+    </div>
+    <div class="float-card two">
+      <small>Tasks completed</small>
+      <strong>1,284 <span>✓</span></strong>
+    </div>
+  </div>
+
+</div>
+</header>
+
+<!-- TRUSTED -->
+<div class="container trusted reveal">
+  <p>Designed for teams that think bigger</p>
+  <div class="brand-row">
+    <span>◈ NEXORA</span>
+    <span>✳ vertex</span>
+    <span>◉ orbit</span>
+    <span>⌘ CLOUDLY</span>
+    <span>✦ MONOLITH</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="content-section" id="features">
+<div class="container">
+  <div class="section-head reveal">
+    <div class="eyebrow">POWERFUL FEATURES</div>
+    <h2>Everything you need.<br><span>All in one place.</span></h2>
+    <p>Less busywork. More meaningful progress. One powerful platform to keep your entire business moving.</p>
+  </div>
+
+  <div class="features">
+    <article class="feature reveal">
+      <div class="feature-icon">✧</div>
+      <h3>Smart Automation</h3>
+      <p>Automate repetitive tasks and give your team more time for important work.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-icon">▦</div>
+      <h3>Project Management</h3>
+      <p>Plan, organize and track every project with a clear view of your progress.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-icon">◉</div>
+      <h3>Real-time Analytics</h3>
+      <p>Turn business activity into meaningful insights with easy-to-understand reports.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-icon">♧</div>
+      <h3>Team Collaboration</h3>
+      <p>Bring people together, share updates and keep everyone aligned.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-icon">⌁</div>
+      <h3>Seamless Integration</h3>
+      <p>Connect your everyday tools and create a smoother working experience.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-icon">⬡</div>
+      <h3>Secure Workspace</h3>
+      <p>Keep your projects and team information organized in one central workspace.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- BIG BANNER -->
+<div class="container">
+<div class="banner reveal">
+  <div>
+    <div class="eyebrow">ONE PLATFORM. MORE POSSIBILITIES.</div>
+    <h2>Your next big idea deserves a better workflow.</h2>
+    <p>Make space for creativity. Let FlowSync handle the busywork.</p>
+    <br>
+    <a href="#contact" class="primary">Discover FlowSync ↗</a>
+  </div>
+  <div class="banner-art">✳</div>
+</div>
+</div>
+
+<!-- WORKFLOW -->
+<section class="content-section" id="workflow">
+<div class="container">
+  <div class="section-head reveal">
+    <div class="eyebrow">SIMPLE BY DESIGN</div>
+    <h2>From chaos to <span>clarity.</span></h2>
+    <p>A simple workflow that helps your team move from planning to progress.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01 / CONNECT</div>
+      <h3>Bring your team together</h3>
+      <p>Create a shared workspace and bring your projects, people and priorities into one place.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02 / ORGANIZE</div>
+      <h3>Build a smarter workflow</h3>
+      <p>Organize tasks, set priorities and automate repetitive steps with ease.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03 / GROW</div>
+      <h3>Make progress visible</h3>
+      <p>Track your work, understand performance and keep moving towards your goals.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="content-section" id="pricing">
+<div class="container">
+  <div class="section-head reveal">
+    <div class="eyebrow">SIMPLE PLANS</div>
+    <h2>Choose your path to <span>growth.</span></h2>
+    <p>Flexible plans designed to support teams at every stage.</p>
+  </div>
+
+  <div class="pricing">
+    <div class="price-card reveal">
+      <h3>Starter</h3>
+      <p class="desc">For individuals and small teams.</p>
+      <div class="price">Free</div>
+      <ul>
+        <li>Essential workspace</li>
+        <li>Basic project management</li>
+        <li>Team collaboration</li>
+        <li>Basic reports</li>
+      </ul>
+      <a href="#contact" class="primary">Get Started</a>
+    </div>
+
+    <div class="price-card popular reveal">
+      <div class="eyebrow">MOST POPULAR</div>
+      <h3 style="margin-top:15px">Professional</h3>
+      <p class="desc">For growing businesses.</p>
+      <div class="price">$19 <small>/ month</small></div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>Advanced automation</li>
+        <li>Advanced analytics</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="primary">Choose Professional</a>
+    </div>
+
+    <div class="price-card reveal">
+      <h3>Enterprise</h3>
+      <p class="desc">For larger organizations.</p>
+      <div class="price">Custom</div>
+      <u
